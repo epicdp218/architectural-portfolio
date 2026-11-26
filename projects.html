@@ -207,16 +207,19 @@
     </section>
 
     <!-- Load more controls and page progress -->
-    <section>
-      <div>
-        <div><div id="page-line"></div></div>
-        <div>
-          <span><!-- Archive end label --></span>
-          <span id="page-label"></span>
+ <!-- ================= LOAD MORE AREA ================= -->
+    <section class="flex flex-col gap-8 py-14 md:flex-row md:items-end md:justify-between">
+
+      <div class="w-full md:w-3/5">
+        <!-- Progress line: JavaScript makes the black part longer -->
+        <div class="h-px bg-brand-line"><div id="page-line" class="h-px w-1/4 bg-brand-ink transition-all duration-700"></div></div>
+        <div class="mt-8 flex justify-between text-xs font-bold tracking-widest">
+          <span>ARCHIVE_SECTION_END</span>
+          <span id="page-label">VIEWING_PAGE_01_OF_04</span>
         </div>
       </div>
 
-      <button id="load-btn" type="button"><!-- Load next button --></button>
+      <button id="load-btn" type="button" class="border-2 border-brand-ink px-10 py-4 text-xs font-bold tracking-widest transition-colors hover:bg-brand-ink hover:text-white">LOAD_NEXT_ENTRIES</button>
     </section>
 
   </main>
