@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Architectural Portfolio - Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+   
+  </style>
+</head>
+
+<body class="bg-brand-paper font-sans text-deep-charcoal">
+
+  <!-- Scroll progress indicator -->
+  <div id="progress"></div>
+
+  <!-- Navigation bar -->
+  <header>
+    <div>
+      <a href="index.html">STUDENT_PORTFOLIO_V1</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div>
+        <button type="button" aria-label="Search"><!-- Search icon SVG --></button>
+        <a href="#">DOWNLOAD_CV</a>
+        <button id="menu-btn" type="button">MENU</button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu">
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Hero section -->
+    <section>
+      <div>
+        <p><!-- Eyebrow label --></p>
+        <div>
+          <h1><!-- Main headline --></h1>
+          <div>
+            <p><!-- Intro summary --></p>
+            <div>
+              <a href="projects.html"><!-- Primary CTA --></a>
+              <a href="contact.html"><!-- Secondary CTA --></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Statistics section -->
+    <section>
+      <div>
+        <div>
+          <div><!-- Stat 1 (.count, data-target, data-suffix) --></div>
+          <div><!-- Stat 2 (.count, data-target) --></div>
+          <div><!-- Stat 3 (.count, data-target) --></div>
+          <div><!-- Stat 4 (.count, data-target) --></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Card grid section -->
+    <section>
+      <div>
+        <!-- Featured project card (SVG + overlay + bottom text in one grid cell) -->
+        <a href="projects.html">
+          <svg><!-- Artwork --></svg>
+          <div><!-- Gradient fade --></div>
+          <div><!-- Card text --></div>
+        </a>
+
+        <!-- Methodology card -->
+        <article>
+          <!-- Heading, description, and skill bars (data-width) -->
+        </article>
+
+        <!-- Secondary split cards -->
+        <div>
+          <a href="projects.html"><!-- Lab archive card --></a>
+          <div><!-- Inquiry CTA card --></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Current projects index -->
+    <section>
+      <div><!-- Section title & sort indicator --></div>
+      <div>
+        <a href="projects.html"><!-- Row 001 --></a>
+        <a href="projects.html"><!-- Row 002 --></a>
+        <a href="projects.html"><!-- Row 003 --></a>
+      </div>
+    </section>
+
+    <!-- Newsletter section -->
+    <section>
+      <h2><!-- Newsletter heading --></h2>
+      <form id="newsletter-form">
+        <input id="newsletter-email" type="email" />
+        <button type="submit">→</button>
+      </form>
+      <p id="newsletter-message"></p>
+      <nav><!-- Secondary links --></nav>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div>
+      <p><!-- Copyright --></p>
+      <nav><!-- Social links --></nav>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script>
+    // Newsletter submit handler
+  </script>
+</body>
+</html>
