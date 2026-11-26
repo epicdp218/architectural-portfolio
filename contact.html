@@ -143,28 +143,99 @@
         </button>
       </form>
     
-      <!-- Info sidebar -->
-      <aside>
-        <div><!-- Geographic node + address + map placeholder --></div>
-        <div><!-- Direct reach (email + phone links) --></div>
-        <div><!-- Digital presence (social links) --></div>
-      </aside>
+       <!-- ---------- INFO BLOCK ----------
+           One vertical flex container with a consistent gap-10 -->
+      <aside class="reveal flex flex-col gap-10 lg:col-span-5">
 
+        <!-- Address + map -->
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center gap-4">
+            <span class="h-1 w-10 bg-brand-ink"></span>
+            <span class="text-xs font-black tracking-widest">GEOGRAPHIC NODE</span>
+          </div>
+          <h2 class="text-xl font-black uppercase tracking-tight text-brand-ink">Metro_Station_404</h2>
+          <address class="text-xs uppercase not-italic text-brand-gray">
+            128 Tech Pavilion, Level 02<br />Zurich, Switzerland CH-8001
+          </address>
+          <div class="placeholder-x flex aspect-video items-center justify-center border border-brand-line">
+            <span class="bg-brand-paper px-3 py-1 text-xs tracking-widest text-brand-gray">MAP_COORDINATES_ZURICH</span>
+          </div>
+        </div>
+
+        <!-- Email + phone -->
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center gap-4">
+            <span class="h-1 w-10 bg-brand-ink"></span>
+            <span class="text-xs font-black tracking-widest">DIRECT REACH</span>
+          </div>
+          <div class="flex flex-col">
+            <a href="mailto:hello@studioarchive.io" class="group flex items-center justify-between border-b border-brand-line py-3 transition-all duration-300 hover:pl-3">
+              <span class="font-black uppercase">hello@studioarchive.io</span>
+              <span class="text-brand-gray transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1">↗</span>
+            </a>
+            <a href="tel:+41000000000" class="group flex items-center justify-between border-b border-brand-line py-3 transition-all duration-300 hover:pl-3">
+              <span class="font-black uppercase">+41 000 000 000</span>
+              <span class="text-brand-gray transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Social buttons -->
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center gap-4">
+            <span class="h-1 w-10 bg-brand-ink"></span>
+            <span class="text-xs font-black tracking-widest">DIGITAL PRESENCE</span>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a href="#" class="border-2 border-brand-ink px-4 py-2 text-xs font-black tracking-widest transition-colors hover:bg-brand-ink hover:text-white">INSTAGRAM ↗</a>
+            <a href="#" class="border-2 border-brand-ink px-4 py-2 text-xs font-black tracking-widest transition-colors hover:bg-brand-ink hover:text-white">LINKEDIN ↗</a>
+            <a href="#" class="border-2 border-brand-ink px-4 py-2 text-xs font-black tracking-widest transition-colors hover:bg-brand-ink hover:text-white">GITHUB ↗</a>
+          </div>
+        </div>
+
+      </aside>
     </section>
 
   </main>
+  
 
-  <!-- Footer -->
-  <footer>
-    <div>
-      <p><!-- Copyright --></p>
-      <nav><!-- Footer links --></nav>
+ !-- ================= FOOTER ================= -->
+  <footer class="border-t-4 border-brand-ink bg-brand-ash">
+    <div class="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-6 text-xs md:flex-row md:items-center md:justify-between">
+      <p class="font-bold uppercase">© 2024 Architectural_Systems. All rights reserved.</p>
+      <nav class="flex gap-6 uppercase underline">
+        <a href="#" class="transition-colors hover:text-brand-gray">LinkedIn</a>
+        <a href="#" class="transition-colors hover:text-brand-gray">GitHub</a>
+        <a href="#" class="transition-colors hover:text-brand-gray">ReadCV</a>
+        <a href="#" class="transition-colors hover:text-brand-gray">Twitter</a>
+      </nav>
     </div>
   </footer>
 
-  <script src="main.js"></script>
+   <script src="main.js"></script>
   <script>
-    // Contact form validation and demo feedback handler
+    // Contact form: check every field is filled in, then show a message
+    const contactForm = document.getElementById("contact-form");
+    const feedback = document.getElementById("form-feedback");
+
+    contactForm.addEventListener("submit", function (event) {
+      event.preventDefault(); // stop the page from reloading
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const subject = document.getElementById("subject").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      if (name === "" || email === "" || subject === "" || message === "") {
+        feedback.textContent = "▲ PLEASE FILL IN EVERY FIELD.";
+      } else if (!email.includes("@")) {
+        feedback.textContent = "▲ PLEASE ENTER A VALID EMAIL.";
+      } else {
+        // No server yet, so this is a demo message only
+        feedback.textContent = "✓ MESSAGE SENT (DEMO).";
+        contactForm.reset();
+      }
+    });
   </script>
 
    
