@@ -1,0 +1,158 @@
+/* ==========================================================================
+   styles.css — shared motion + component helpers
+   --------------------------------------------------------------------------
+   Tailwind does the layout and the @theme colours (see each page's
+   <style type="text/tailwindcss"> block). This file only holds things that
+   are awkward as utilities: keyframes, reveal states, the wireframe "X"
+   placeholder, and the underline-on-hover nav links.
+   NOTE: plain hex values are used here on purpose, so this file works even
+   if Tailwind does not emit a given theme variable.
+   ========================================================================== */
+
+:root {
+  --mo-ease: cubic-bezier(0.2, 0.7, 0.2, 1); /* shared easing curve */
+}
+
+::selection { background: #000; color: #fff; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* --------------------------------------------------------------------------
+   1. SCROLL REVEAL
+   The `js` class is added to <html> by a tiny inline script in <head>, so if
+   JavaScript is off nothing is ever hidden.
+   main.js adds `.is-visible` when an element enters the viewport.
+   -------------------------------------------------------------------------- */
+.js [data-reveal] {
+  opacity: 0;
+  transition: opacity 0.9s var(--mo-ease), transform 0.9s var(--mo-ease),
+    clip-path 1s var(--mo-ease);
+}
+.js [data-reveal="up"]    { transform: translateY(40px); }
+.js [data-reveal="left"]  { transform: translateX(-48px); }
+.js [data-reveal="right"] { transform: translateX(48px); }
+.js [data-reveal="scale"] { transform: scale(0.94); }
+.js [data-reveal="wipe"]  { opacity: 1; clip-path: inset(0 100% 0 0); }
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 0 0);
+}
+
+/* --------------------------------------------------------------------------
+   2. HEADLINE LINE MASK
+   Each headline line is <span.line><span>TEXT</span></span>. The outer span
+   hides overflow, the inner one slides up from below once <html> gets
+   `.is-loaded` (after the page curtain lifts).
+   -------------------------------------------------------------------------- */
+.line { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.line > span { display: block; }
+.js .line > span {
+  transform: translateY(108%);
+  transition: transform 1.1s var(--mo-ease);
+}
+.is-loaded .line > span { transform: none; }
+.is-loaded .line:nth-child(2) > span { transition-delay: 0.12s; }
+.is-loaded .line:nth-child(3) > span { transition-delay: 0.24s; }
+
+/* --------------------------------------------------------------------------
+   3. WIREFRAME IMAGE PLACEHOLDER (the box with the diagonal cross)
+   Two gradients draw the "X" — no SVG, no absolute positioning.
+   -------------------------------------------------------------------------- */
+.xbox {
+  background:
+    linear-gradient(to top right, transparent calc(50% - 0.5px), #c9c9c9 calc(50% - 0.5px), #c9c9c9 calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+    linear-gradient(to bottom right, transparent calc(50% - 0.5px), #c9c9c9 calc(50% - 0.5px), #c9c9c9 calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+    #e5e5e5;
+}
+
+/* --------------------------------------------------------------------------
+   4. BUTTONS — one shared transition so hover colour changes AND the
+   magnetic "pull" (JS sets the `translate` property) both animate smoothly.
+   -------------------------------------------------------------------------- */
+.btn-motion {
+  transition: translate 0.3s var(--mo-ease), background-color 0.3s, color 0.3s,
+    border-color 0.3s, box-shadow 0.3s;
+}
+
+/* --------------------------------------------------------------------------
+   5. NAV LINK — underline grows from the left on hover / when active.
+   Uses a background gradient, so no pseudo-element positioning is needed.
+   -------------------------------------------------------------------------- */
+.nav-link {
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+  padding-bottom: 4px;
+  transition: background-size 0.35s var(--mo-ease), color 0.3s;
+}
+.nav-link:hover { background-size: 100% 1px; }
+.nav-link.is-active { background-size: 100% 2px; }
+
+/* Plain text link with the same grow-underline (footer / newsletter links) */
+.ul-link {
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 0.35s var(--mo-ease), color 0.3s;
+}
+.ul-link:hover { background-size: 100% 1px; }
+
+/* --------------------------------------------------------------------------
+   6. MOBILE MENU — animates height from 0 -> auto using the grid-rows trick
+   -------------------------------------------------------------------------- */
+.menu-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s var(--mo-ease);
+}
+.menu-panel.is-open { grid-template-rows: 1fr; }
+.menu-panel > div { overflow: hidden; }
+
+/* --------------------------------------------------------------------------
+   7. SKILL BARS — fill scales from the left to the --w value
+   -------------------------------------------------------------------------- */
+.bar-fill {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.4s var(--mo-ease);
+}
+.is-visible .bar-fill,
+.bar-fill.is-visible { transform: scaleX(var(--w, 1)); }
+.bar-fill:nth-child(2) { transition-delay: 0.15s; }
+
+/* --------------------------------------------------------------------------
+   8. FORM FIELDS (contact page) — error message + brutalist offset shadow
+   -------------------------------------------------------------------------- */
+.field .err {
+  height: 1rem;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.3s, transform 0.3s;
+}
+.field.has-error .err { opacity: 1; transform: none; }
+.field.has-error :is(input, textarea) {
+  border-color: #000;
+  background: #fff;
+  box-shadow: 4px 4px 0 #000;
+}
+
+@keyframes shake {
+  10%, 90% { transform: translateX(-2px); }
+  20%, 80% { transform: translateX(4px); }
+  30%, 50%, 70% { transform: translateX(-6px); }
+  40%, 60% { transform: translateX(6px); }
+}
+.shake { animation: shake 0.5s both; }
+
+/* Blinking text caret used in the map placeholder */
+@keyframes blink { 50% { opacity: 0; } }
+.blink { animation: blink 1s steps(1) infinite; }
+
+/* --------------------------------------------------------------------------
+   9. RESPECT "REDUCE MOTION" SETTINGS
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
