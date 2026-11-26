@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Architectural Portfolio - Selected Works</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      /* Shared brand colour and font tokens */
+    }
+    .js-on .reveal { /* scroll reveal initial state */ }
+    .js-on .reveal.show { /* scroll reveal active state */ }
+    @keyframes slide-up { /* title entrance animation */ }
+    .slide-up { /* applies slide-up animation */ }
+    .placeholder-x { /* crossed wireframe media box */ }
+  </style>
+</head>
+
+<body>
+
+  <!-- Top scroll progress bar -->
+  <div id="progress"></div>
+
+  <!-- Navigation bar -->
+  <header>
+    <div>
+      <a href="index.html">STUDENT_PORTFOLIO_V1</a>
+      <div>
+        <nav>
+          <a href="index.html">Home</a>
+          <a href="projects.html">Projects</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <a href="#">DOWNLOAD_CV</a>
+        <button id="menu-btn" type="button">MENU</button>
+      </div>
+    </div>
+
+    <!-- Mobile navigation drawer -->
+    <div id="mobile-menu">
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Page title section -->
+    <section>
+      <div>
+        <h1><!-- Page title --></h1>
+        <p><!-- Archive overview --></p>
+      </div>
+    </section>
+
+    <!-- Project cards grid -->
+    <section>
+      <div id="grid">
+        <div><!-- Card 01 --></div>
+        <div><!-- Card 02 --></div>
+        <div><!-- Card 03 --></div>
+        <div><!-- Card 04 --></div>
+        <div><!-- Card 05 --></div>
+        <div><!-- Card 06 --></div>
+      </div>
+    </section>
+
+    <!-- Load more controls and page progress -->
+    <section>
+      <div>
+        <div><div id="page-line"></div></div>
+        <div>
+          <span><!-- Archive end label --></span>
+          <span id="page-label"></span>
+        </div>
+      </div>
+
+      <button id="load-btn" type="button"><!-- Load next button --></button>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div>
+      <p><!-- Copyright --></p>
+      <nav><!-- Social links --></nav>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script>
+    // Clones initial project cards, updates labels/IDs, and advances page progress
+  </script>
+</body>
+</html>
