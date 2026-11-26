@@ -115,28 +115,78 @@
     </section>
    
 
-     <!-- ================= STATISTICS (4 columns) =================
-         gap-px on a coloured background makes thin, sharp dividers -->
-    <section class="border-b border-brand-line">
-      <div class="mx-auto max-w-6xl px-6">
-        <div class="grid grid-cols-2 gap-px bg-brand-line lg:grid-cols-4">
+      <!-- ================= CARD GRID ================= -->
+    <section class="mx-auto max-w-6xl px-6 py-10">
+      <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
 
-          <div class="bg-brand-paper p-6">
-            <p class="text-xs uppercase tracking-wider">Projects Completed</p>
-            <p class="count mt-1 text-3xl font-black italic" data-target="42" data-suffix="+">42+</p>
+        <!-- Big project card.
+             To put the text on top of the picture WITHOUT position:absolute,
+             the picture, the dark fade and the text all sit in the SAME grid
+             cell (col-start-1 row-start-1). Later items are drawn on top. -->
+        <a href="projects.html" class="reveal group grid min-h-96 overflow-hidden bg-brand-ink text-white lg:col-span-5 lg:row-span-2">
+
+          <!-- Layer 1: simple concrete-style drawing -->
+          <svg class="col-start-1 row-start-1 h-full w-full transition-transform duration-700 group-hover:scale-110" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+            <rect width="400" height="600" fill="#1a1a1a" />
+            <polygon points="240,0 400,330 0,330 0,250" fill="#e8e8e8" />
+            <polygon points="240,0 400,330 320,330" fill="#2a2a2a" />
+            <polygon points="0,250 240,0 200,0 0,160" fill="#6b6b6b" />
+          </svg>
+
+          <!-- Layer 2: dark fade so the text is easy to read -->
+          <div class="col-start-1 row-start-1 bg-linear-to-t from-black to-transparent"></div>
+
+          <!-- Layer 3: the text, pushed to the bottom with self-end -->
+          <div class="col-start-1 row-start-1 flex flex-col gap-3 self-end p-8">
+            <p class="text-xs tracking-widest">PROJECT 001</p>
+            <h2 class="text-3xl font-black uppercase leading-none tracking-tight">The Monolith Pavilion</h2>
+            <p class="text-sm text-brand-line">Exploration of concrete as a fluid yet structural element in public transit hubs.</p>
+            <span class="text-xs font-bold tracking-widest">VIEW CASE STUDY <span class="inline-block transition-transform duration-300 group-hover:translate-x-2">→</span></span>
           </div>
-          <div class="bg-brand-paper p-6">
-            <p class="text-xs uppercase tracking-wider">Global Awards</p>
-            <p class="count mt-1 text-3xl font-black italic" data-target="12">12</p>
+        </a>
+
+        <!-- Methodology card -->
+        <article class="reveal bg-brand-concrete p-8 lg:col-span-7">
+          <p class="text-xs tracking-widest">METHODOLOGY</p>
+          <h2 class="mt-3 text-xl font-black uppercase tracking-tight text-brand-ink">BIM Integration &amp; Structural Analytics</h2>
+          <p class="mt-4 max-w-md text-sm text-brand-gray">Every project follows a rigid grid system of 8px increments, ensuring mathematical perfection from initial concept to the final blueprint.</p>
+
+          <!-- Skill bars: JavaScript sets the width from data-width -->
+          <div class="mt-10 grid grid-cols-1 gap-5 border-t border-brand-line pt-5 sm:grid-cols-3">
+            <div>
+              <p class="mb-2 text-xs tracking-wider">CAD</p>
+              <div class="h-1 bg-brand-line"><div class="reveal h-1 w-0 bg-brand-ink" data-width="100%"></div></div>
+            </div>
+            <div>
+              <p class="mb-2 text-xs tracking-wider">3D MAPPING</p>
+              <div class="h-1 bg-brand-line"><div class="reveal h-1 w-0 bg-brand-ink" data-width="100%"></div></div>
+            </div>
+            <div>
+              <p class="mb-2 text-xs tracking-wider">SUSTAINABILITY</p>
+              <div class="h-1 bg-brand-line"><div class="reveal h-1 w-0 bg-brand-gray" data-width="35%"></div></div>
+            </div>
           </div>
-          <div class="bg-brand-paper p-6">
-            <p class="text-xs uppercase tracking-wider">Technical Certs</p>
-            <p class="count mt-1 text-3xl font-black italic" data-target="8">08</p>
+        </article>
+
+        <!-- Two smaller cards side by side -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:col-span-7">
+
+          <a href="projects.html" class="reveal group flex min-h-60 flex-col justify-between overflow-hidden border-r border-brand-line bg-brand-ash pl-6 pt-6">
+            <div>
+              <p class="text-xs tracking-widest text-brand-gray">LAB ARCHIVE</p>
+              <h3 class="mt-2 text-sm font-black uppercase text-brand-ink">Shadow Studies</h3>
+            </div>
+            <div class="mt-6 h-24 w-1/2 self-end bg-brand-ink transition-transform duration-500 group-hover:-translate-y-3"></div>
+          </a>
+
+          <div class="reveal flex min-h-60 flex-col justify-center gap-5 bg-brand-ink p-8 text-white">
+            <h3 class="text-sm font-black uppercase">Join the Architectural Dialogue.</h3>
+            <a href="contact.html" class="self-start border border-white px-3 py-2 text-xs font-bold tracking-widest transition-colors hover:bg-white hover:text-brand-ink">SUBMIT INQUIRY</a>
           </div>
-          <div class="bg-brand-paper p-6">
-            <p class="text-xs uppercase tracking-wider">Design Labs</p>
-            <p class="count mt-1 text-3xl font-black italic" data-target="3">03</p>
-          </div>
+
+        </div>
+      </div>
+    </section>
 
         </div>
       </div>
