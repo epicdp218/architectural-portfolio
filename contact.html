@@ -104,34 +104,45 @@
     <!-- Form (left) + info sidebar (right) -->
     <section>
 
-      <!-- Contact form -->
-      <form id="contact-form">
-        <div>
-          <div>
-            <label for="name"><!-- Name label --></label>
-            <input id="name" type="text" />
+      <!-- ================= FORM (left) + INFO (right) =================
+         A 12-column grid: the form uses 7 columns, the info uses 5 -->
+    <section class="grid grid-cols-1 gap-12 py-14 lg:grid-cols-12">
+
+      <!-- ---------- CONTACT FORM ----------
+           Each label + input sits in a vertical flex box (flex-col) -->
+      <form id="contact-form" class="reveal flex flex-col gap-6 self-start border border-brand-line bg-brand-ash p-8 lg:col-span-7">
+
+        <!-- Name and email side by side on bigger screens (flex-row) -->
+        <div class="flex flex-col gap-6 sm:flex-row">
+          <div class="flex flex-1 flex-col gap-2">
+            <label for="name" class="text-xs font-black uppercase tracking-widest">Full Name</label>
+            <input id="name" type="text" placeholder="ALEX_VANCE" class="border border-brand-line bg-brand-paper p-3 text-sm transition-colors focus:border-brand-ink focus:bg-white focus:outline-none" />
           </div>
-          <div>
-            <label for="email"><!-- Email label --></label>
-            <input id="email" type="email" />
+          <div class="flex flex-1 flex-col gap-2">
+            <label for="email" class="text-xs font-black uppercase tracking-widest">Email Address</label>
+            <input id="email" type="email" placeholder="CLIENT@DOMAIN.COM" class="border border-brand-line bg-brand-paper p-3 text-sm transition-colors focus:border-brand-ink focus:bg-white focus:outline-none" />
           </div>
         </div>
 
-        <div>
-          <label for="subject"><!-- Subject label --></label>
-          <input id="subject" type="text" />
+        <div class="flex flex-col gap-2">
+          <label for="subject" class="text-xs font-black uppercase tracking-widest">Subject</label>
+          <input id="subject" type="text" placeholder="PROJECT_COLLABORATION" class="border border-brand-line bg-brand-paper p-3 text-sm transition-colors focus:border-brand-ink focus:bg-white focus:outline-none" />
         </div>
 
-        <div>
-          <label for="message"><!-- Message label --></label>
-          <textarea id="message"></textarea>
+        <div class="flex flex-col gap-2">
+          <label for="message" class="text-xs font-black uppercase tracking-widest">Message</label>
+          <textarea id="message" rows="4" placeholder="DESCRIBE THE SCOPE..." class="resize-none border border-brand-line bg-brand-paper p-3 text-sm transition-colors focus:border-brand-ink focus:bg-white focus:outline-none"></textarea>
         </div>
 
-        <p id="form-feedback"></p>
+        <!-- Feedback message written by JavaScript -->
+        <p id="form-feedback" class="text-xs font-bold tracking-widest"></p>
 
-        <button type="submit"><!-- Submit button --></button>
+        <button type="submit" class="group flex items-center gap-6 self-start border-2 border-brand-ink bg-brand-ink px-8 py-5 text-xs font-black tracking-widest text-white transition-colors hover:bg-white hover:text-brand-ink">
+          INITIALIZE CONTACT
+          <span class="transition-transform duration-300 group-hover:translate-x-2">→</span>
+        </button>
       </form>
-
+    
       <!-- Info sidebar -->
       <aside>
         <div><!-- Geographic node + address + map placeholder --></div>
