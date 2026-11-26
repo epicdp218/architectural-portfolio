@@ -47,35 +47,42 @@
 
 <body class="bg-brand-paper font-sans text-deep-charcoal">
 
-  <!-- Scroll progress indicator -->
-  <div id="progress"></div>
+ 
+  <!-- Scroll progress bar (JavaScript changes its width) -->
+  <div id="progress" class="fixed top-0 left-0 z-50 h-1 w-0 bg-brand-ink"></div>
 
-  <!-- Navigation bar -->
-  <header>
-    <div>
-      <a href="index.html">STUDENT_PORTFOLIO_V1</a>
-      <nav>
-        <a href="index.html">Home</a>
-        <a href="projects.html">Projects</a>
-        <a href="contact.html">Contact</a>
+  <!-- ================= NAVIGATION BAR ================= -->
+  <header class="sticky top-0 z-40 border-b border-brand-ink bg-brand-paper">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+
+      <a href="index.html" class="text-lg font-black">STUDENT_PORTFOLIO_V1</a>
+
+      <!-- Links: hidden on phones, flex from the md breakpoint up -->
+      <nav class="hidden gap-8 text-xs uppercase tracking-widest md:flex">
+        <a href="index.html" class="border-b-2 border-brand-ink font-bold">Home</a>
+        <a href="projects.html" class="text-brand-gray transition-colors hover:text-brand-ink">Projects</a>
+        <a href="contact.html" class="text-brand-gray transition-colors hover:text-brand-ink">Contact</a>
       </nav>
-      <div>
-        <button type="button" aria-label="Search"><!-- Search icon SVG --></button>
-        <a href="#">DOWNLOAD_CV</a>
-        <button id="menu-btn" type="button">MENU</button>
+
+      <div class="flex items-center gap-5">
+        <!-- Search icon (visual only, as in the wireframe) -->
+        <button type="button" aria-label="Search" class="transition-transform hover:scale-125">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+        </button>
+        <a href="#" class="hidden border-2 border-brand-ink bg-brand-ink px-5 py-3 text-xs font-bold tracking-widest text-white transition-colors hover:bg-white hover:text-brand-ink sm:block">DOWNLOAD_CV</a>
+        <button id="menu-btn" type="button" class="text-xs font-bold tracking-widest md:hidden">MENU</button>
       </div>
     </div>
 
-    <!-- Mobile menu -->
-    <div id="mobile-menu">
-      <nav>
+    <!-- Mobile menu: JavaScript toggles the "hidden" class -->
+    <div id="mobile-menu" class="hidden md:hidden">
+      <nav class="flex flex-col gap-4 border-t border-brand-line px-6 py-4 text-xs font-bold uppercase tracking-widest">
         <a href="index.html">Home</a>
         <a href="projects.html">Projects</a>
         <a href="contact.html">Contact</a>
       </nav>
     </div>
   </header>
-
   <main>
 
     <!-- Hero section -->
