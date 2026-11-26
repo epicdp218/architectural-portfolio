@@ -281,17 +281,37 @@
 
   </main>
 
-  <!-- Footer -->
-  <footer>
-    <div>
-      <p><!-- Copyright --></p>
-      <nav><!-- Social links --></nav>
+  
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-brand-ash">
+    <div class="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-5 text-xs md:flex-row md:items-center md:justify-between">
+      <p class="font-bold uppercase">© 2024 Architectural Portfolio. All rights reserved.</p>
+      <nav class="flex gap-6 uppercase text-brand-gray">
+        <a href="#" class="transition-colors hover:text-brand-ink">Instagram</a>
+        <a href="#" class="transition-colors hover:text-brand-ink">LinkedIn</a>
+        <a href="#" class="transition-colors hover:text-brand-ink">GitHub</a>
+      </nav>
     </div>
   </footer>
 
+  <!-- Shared JavaScript, then the JavaScript for this page only -->
   <script src="main.js"></script>
   <script>
-    // Newsletter submit handler
+    // Newsletter form: check the email and show a message
+    const newsletterForm = document.getElementById("newsletter-form");
+    const newsletterEmail = document.getElementById("newsletter-email");
+    const newsletterMessage = document.getElementById("newsletter-message");
+
+    newsletterForm.addEventListener("submit", function (event) {
+      event.preventDefault(); // stop the page from reloading
+
+      if (newsletterEmail.value.includes("@")) {
+        newsletterMessage.textContent = "THANKS FOR SUBSCRIBING!";
+        newsletterForm.reset();
+      } else {
+        newsletterMessage.textContent = "PLEASE ENTER A VALID EMAIL.";
+      }
+    });
   </script>
 </body>
 </html>
