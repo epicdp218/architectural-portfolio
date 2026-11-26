@@ -23,10 +23,25 @@
       --color-brand-line: #cfcfcf;
       --color-brand-gray: #6b6b6b;
     }
-    .js-on .reveal { /* scroll reveal start state */ }
-    .js-on .reveal.show { /* scroll reveal end state */ }
-    @keyframes slide-up { /* load animation */ }
-    .slide-up { /* applies slide-up */ }
+  /* Scroll animation: starts invisible, JavaScript adds .show */
+    .js-on .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .js-on .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Headline animation when the page loads (no JavaScript needed) */
+    @keyframes slide-up {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .slide-up {
+      animation: slide-up 0.9s ease both;
+    }
   </style>
 </head>
 
