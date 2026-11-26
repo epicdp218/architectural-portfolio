@@ -115,14 +115,29 @@
     </section>
    
 
-    <!-- Statistics section -->
-    <section>
-      <div>
-        <div>
-          <div><!-- Stat 1 (.count, data-target, data-suffix) --></div>
-          <div><!-- Stat 2 (.count, data-target) --></div>
-          <div><!-- Stat 3 (.count, data-target) --></div>
-          <div><!-- Stat 4 (.count, data-target) --></div>
+     <!-- ================= STATISTICS (4 columns) =================
+         gap-px on a coloured background makes thin, sharp dividers -->
+    <section class="border-b border-brand-line">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="grid grid-cols-2 gap-px bg-brand-line lg:grid-cols-4">
+
+          <div class="bg-brand-paper p-6">
+            <p class="text-xs uppercase tracking-wider">Projects Completed</p>
+            <p class="count mt-1 text-3xl font-black italic" data-target="42" data-suffix="+">42+</p>
+          </div>
+          <div class="bg-brand-paper p-6">
+            <p class="text-xs uppercase tracking-wider">Global Awards</p>
+            <p class="count mt-1 text-3xl font-black italic" data-target="12">12</p>
+          </div>
+          <div class="bg-brand-paper p-6">
+            <p class="text-xs uppercase tracking-wider">Technical Certs</p>
+            <p class="count mt-1 text-3xl font-black italic" data-target="8">08</p>
+          </div>
+          <div class="bg-brand-paper p-6">
+            <p class="text-xs uppercase tracking-wider">Design Labs</p>
+            <p class="count mt-1 text-3xl font-black italic" data-target="3">03</p>
+          </div>
+
         </div>
       </div>
     </section>
