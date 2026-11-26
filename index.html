@@ -4,10 +4,29 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Architectural Portfolio - Home</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet" />
+ <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS using the Play CDN -->
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <style type="text/tailwindcss">
-   
+
+   <style type="text/tailwindcss">
+    /* ---- Custom theme colours ----
+       Each --color-* variable becomes classes we can use,
+       e.g. bg-brand-ink, text-brand-gray, border-brand-line */
+    @theme {
+      --font-sans: "Inter", sans-serif;
+      --color-brand-ink: #000000;
+      --color-deep-charcoal: #1a1a1a;
+      --color-brand-paper: #f3f3f3;
+      --color-brand-ash: #e8e8e8;
+      --color-brand-concrete: #dcdcdc;
+      --color-brand-line: #cfcfcf;
+      --color-brand-gray: #6b6b6b;
+    }
+    .js-on .reveal { /* scroll reveal start state */ }
+    .js-on .reveal.show { /* scroll reveal end state */ }
+    @keyframes slide-up { /* load animation */ }
+    .slide-up { /* applies slide-up */ }
   </style>
 </head>
 
@@ -127,7 +146,6 @@
     </div>
   </footer>
 
-  
   <script src="main.js"></script>
   <script>
     // Newsletter submit handler
