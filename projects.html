@@ -4,43 +4,78 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Architectural Portfolio - Selected Works</title>
+
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS using the Play CDN -->
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
   <style type="text/tailwindcss">
+    /* Same custom colours on every page */
     @theme {
-      /* Shared brand colour and font tokens */
+      --font-sans: "Inter", sans-serif;
+      --color-brand-ink: #000000;
+      --color-deep-charcoal: #1a1a1a;
+      --color-brand-paper: #f3f3f3;
+      --color-brand-ash: #e8e8e8;
+      --color-brand-concrete: #dcdcdc;
+      --color-brand-line: #cfcfcf;
+      --color-brand-gray: #6b6b6b;
     }
-    .js-on .reveal { /* scroll reveal initial state */ }
-    .js-on .reveal.show { /* scroll reveal active state */ }
-    @keyframes slide-up { /* title entrance animation */ }
-    .slide-up { /* applies slide-up animation */ }
-    .placeholder-x { /* crossed wireframe media box */ }
+
+    /* Scroll animation (JavaScript adds .show) */
+    .js-on .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .js-on .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Headline animation on page load */
+    @keyframes slide-up {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .slide-up {
+      animation: slide-up 0.9s ease both;
+    }
+
+    /* The grey wireframe image box with an X across it */
+    .placeholder-x {
+      background:
+        linear-gradient(to top right, transparent calc(50% - 1px), #cfcfcf, transparent calc(50% + 1px)),
+        linear-gradient(to bottom right, transparent calc(50% - 1px), #cfcfcf, transparent calc(50% + 1px)),
+        #e8e8e8;
+    }
   </style>
 </head>
 
-<body>
+<body class="bg-brand-paper font-sans text-deep-charcoal">
 
-  <!-- Top scroll progress bar -->
-  <div id="progress"></div>
+  <div id="progress" class="fixed top-0 left-0 z-50 h-1 w-0 bg-brand-ink"></div>
 
-  <!-- Navigation bar -->
-  <header>
-    <div>
-      <a href="index.html">STUDENT_PORTFOLIO_V1</a>
-      <div>
-        <nav>
-          <a href="index.html">Home</a>
-          <a href="projects.html">Projects</a>
-          <a href="contact.html">Contact</a>
+  <!-- ================= NAVIGATION BAR ================= -->
+  <header class="sticky top-0 z-40 border-b border-brand-ink bg-brand-paper">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+
+      <a href="index.html" class="text-lg font-black">STUDENT_PORTFOLIO_V1</a>
+
+      <div class="flex items-center gap-8">
+        <nav class="hidden gap-8 text-xs uppercase tracking-widest md:flex">
+          <a href="index.html" class="text-brand-gray transition-colors hover:text-brand-ink">Home</a>
+          <a href="projects.html" class="border-b-2 border-brand-ink font-bold">Projects</a>
+          <a href="contact.html" class="text-brand-gray transition-colors hover:text-brand-ink">Contact</a>
         </nav>
-        <a href="#">DOWNLOAD_CV</a>
-        <button id="menu-btn" type="button">MENU</button>
+        <a href="#" class="hidden border-2 border-brand-ink bg-brand-ink px-5 py-3 text-xs font-bold tracking-widest text-white transition-colors hover:bg-white hover:text-brand-ink sm:block">DOWNLOAD_CV</a>
+        <button id="menu-btn" type="button" class="text-xs font-bold tracking-widest md:hidden">MENU</button>
       </div>
     </div>
 
-    <!-- Mobile navigation drawer -->
-    <div id="mobile-menu">
-      <nav>
+    <div id="mobile-menu" class="hidden md:hidden">
+      <nav class="flex flex-col gap-4 border-t border-brand-line px-6 py-4 text-xs font-bold uppercase tracking-widest">
         <a href="index.html">Home</a>
         <a href="projects.html">Projects</a>
         <a href="contact.html">Contact</a>
@@ -48,25 +83,126 @@
     </div>
   </header>
 
-  <main>
+  <!-- Page content -->
+<main class="mx-auto max-w-6xl px-6">
 
-    <!-- Page title section -->
-    <section>
-      <div>
-        <h1><!-- Page title --></h1>
-        <p><!-- Archive overview --></p>
+    <!-- ================= PAGE TITLE ================= -->
+    <section class="py-14">
+      <div class="border-l-4 border-brand-ink pl-6">
+        <h1 class="slide-up text-4xl font-black uppercase tracking-tighter text-brand-ink md:text-6xl">Selected_Works</h1>
+        <p class="mt-4 max-w-xl text-xs uppercase tracking-wider text-brand-gray">
+          An archival collection of academic and personal projects focusing on structural integrity, computational design, and interactive systems. 2022 — 2024.
+        </p>
+      </div>- Archive overview --></p>
       </div>
     </section>
 
     <!-- Project cards grid -->
-    <section>
-      <div id="grid">
-        <div><!-- Card 01 --></div>
-        <div><!-- Card 02 --></div>
-        <div><!-- Card 03 --></div>
-        <div><!-- Card 04 --></div>
-        <div><!-- Card 05 --></div>
-        <div><!-- Card 06 --></div>
+  <section>
+      <div id="grid" class="grid grid-cols-1 gap-px border border-brand-line bg-brand-line md:grid-cols-2 lg:grid-cols-3">
+
+        <!-- CARD 01 -->
+        <div class="reveal flex bg-brand-paper">
+          <article class="group flex flex-1 flex-col gap-4 bg-brand-paper p-6 transition-colors duration-300 hover:bg-brand-ink hover:text-white">
+            <div class="overflow-hidden border border-brand-line">
+              <div class="placeholder-x flex aspect-video items-center justify-center transition-transform duration-500 group-hover:scale-110">
+                <span class="img-label bg-brand-paper px-3 py-1 text-xs tracking-widest text-brand-gray">IMG_PLACEHOLDER_01</span>
+              </div>
+            </div>
+            <div class="flex justify-between gap-4">
+              <h3 class="font-bold uppercase">Project Title</h3>
+              <span class="card-id h-fit border border-brand-line px-2 py-1 text-xs text-brand-gray transition-colors group-hover:border-white group-hover:text-white">ID_001</span>
+            </div>
+            <p class="text-sm text-brand-gray transition-colors group-hover:text-white">Exploration of generative patterns using modular arithmetic. Focus on visual weight and balance within a constrained 8px grid system.</p>
+            <p class="mt-auto flex gap-3 text-xs font-bold text-brand-gray transition-colors group-hover:text-white"><span>#SYSTEMS</span><span>#TYPOGRAPHY</span></p>
+          </article>
+        </div>
+
+        <!-- CARD 02 (the "interactive skill" card from the wireframe) -->
+        <div class="reveal flex bg-brand-paper">
+          <article class="group flex flex-1 flex-col gap-4 bg-brand-paper p-6 transition-colors duration-300 hover:bg-brand-ink hover:text-white">
+            <div class="overflow-hidden border border-brand-line">
+              <div class="placeholder-x flex aspect-video items-center justify-center transition-transform duration-500 group-hover:scale-110">
+                <span class="img-label bg-brand-paper px-3 py-1 text-xs tracking-widest text-brand-gray">IMG_PLACEHOLDER_02</span>
+              </div>
+            </div>
+            <div class="flex justify-between gap-4">
+              <h3 class="font-bold uppercase">Interactive Skill: CSS Hover Effect</h3>
+              <span class="card-id h-fit border border-brand-line px-2 py-1 text-xs text-brand-gray transition-colors group-hover:border-white group-hover:text-white">ID_002</span>
+            </div>
+            <p class="text-sm text-brand-gray transition-colors group-hover:text-white">Demonstrating rapid state transitions and color inversion through standard CSS utility classes. Hover over this card to view the visual transformation.</p>
+            <p class="mt-auto flex gap-3 text-xs font-bold text-brand-gray transition-colors group-hover:text-white"><span>#INTERACTIVE</span><span>#MOTION</span></p>
+          </article>
+        </div>
+
+        <!-- CARD 03 -->
+        <div class="reveal flex bg-brand-paper">
+          <article class="group flex flex-1 flex-col gap-4 bg-brand-paper p-6 transition-colors duration-300 hover:bg-brand-ink hover:text-white">
+            <div class="overflow-hidden border border-brand-line">
+              <div class="placeholder-x flex aspect-video items-center justify-center transition-transform duration-500 group-hover:scale-110">
+                <span class="img-label bg-brand-paper px-3 py-1 text-xs tracking-widest text-brand-gray">IMG_PLACEHOLDER_03</span>
+              </div>
+            </div>
+            <div class="flex justify-between gap-4">
+              <h3 class="font-bold uppercase">Project Title</h3>
+              <span class="card-id h-fit border border-brand-line px-2 py-1 text-xs text-brand-gray transition-colors group-hover:border-white group-hover:text-white">ID_003</span>
+            </div>
+            <p class="text-sm text-brand-gray transition-colors group-hover:text-white">Multi-dimensional data visualization for urban traffic flow. Utilizing dark-gray scalar values to represent density and frequency.</p>
+            <p class="mt-auto flex gap-3 text-xs font-bold text-brand-gray transition-colors group-hover:text-white"><span>#DATA_VIZ</span><span>#ALGORITHMIC</span></p>
+          </article>
+        </div>
+
+        <!-- CARD 04 -->
+        <div class="reveal flex bg-brand-paper">
+          <article class="group flex flex-1 flex-col gap-4 bg-brand-paper p-6 transition-colors duration-300 hover:bg-brand-ink hover:text-white">
+            <div class="overflow-hidden border border-brand-line">
+              <div class="placeholder-x flex aspect-video items-center justify-center transition-transform duration-500 group-hover:scale-110">
+                <span class="img-label bg-brand-paper px-3 py-1 text-xs tracking-widest text-brand-gray">IMG_PLACEHOLDER_04</span>
+              </div>
+            </div>
+            <div class="flex justify-between gap-4">
+              <h3 class="font-bold uppercase">Project Title</h3>
+              <span class="card-id h-fit border border-brand-line px-2 py-1 text-xs text-brand-gray transition-colors group-hover:border-white group-hover:text-white">ID_004</span>
+            </div>
+            <p class="text-sm text-brand-gray transition-colors group-hover:text-white">Design study of brutalist architecture translated into digital interface components. Emphasis on raw material feel and high contrast.</p>
+            <p class="mt-auto flex gap-3 text-xs font-bold text-brand-gray transition-colors group-hover:text-white"><span>#BRUTALISM</span><span>#UI_DESIGN</span></p>
+          </article>
+        </div>
+
+        <!-- CARD 05 -->
+        <div class="reveal flex bg-brand-paper">
+          <article class="group flex flex-1 flex-col gap-4 bg-brand-paper p-6 transition-colors duration-300 hover:bg-brand-ink hover:text-white">
+            <div class="overflow-hidden border border-brand-line">
+              <div class="placeholder-x flex aspect-video items-center justify-center transition-transform duration-500 group-hover:scale-110">
+                <span class="img-label bg-brand-paper px-3 py-1 text-xs tracking-widest text-brand-gray">IMG_PLACEHOLDER_05</span>
+              </div>
+            </div>
+            <div class="flex justify-between gap-4">
+              <h3 class="font-bold uppercase">Project Title</h3>
+              <span class="card-id h-fit border border-brand-line px-2 py-1 text-xs text-brand-gray transition-colors group-hover:border-white group-hover:text-white">ID_005</span>
+            </div>
+            <p class="text-sm text-brand-gray transition-colors group-hover:text-white">Responsive system framework for educational platforms. Prioritizing information hierarchy and accessible data nodes.</p>
+            <p class="mt-auto flex gap-3 text-xs font-bold text-brand-gray transition-colors group-hover:text-white"><span>#FRAMEWORK</span><span>#UX_RESEARCH</span></p>
+          </article>
+        </div>
+
+        <!-- CARD 06 -->
+        <div class="reveal flex bg-brand-paper">
+          <article class="group flex flex-1 flex-col gap-4 bg-brand-paper p-6 transition-colors duration-300 hover:bg-brand-ink hover:text-white">
+            <div class="overflow-hidden border border-brand-line">
+              <div class="placeholder-x flex aspect-video items-center justify-center transition-transform duration-500 group-hover:scale-110">
+                <span class="img-label bg-brand-paper px-3 py-1 text-xs tracking-widest text-brand-gray">IMG_PLACEHOLDER_06</span>
+              </div>
+            </div>
+            <div class="flex justify-between gap-4">
+              <h3 class="font-bold uppercase">Project Title</h3>
+              <span class="card-id h-fit border border-brand-line px-2 py-1 text-xs text-brand-gray transition-colors group-hover:border-white group-hover:text-white">ID_006</span>
+            </div>
+            <p class="text-sm text-brand-gray transition-colors group-hover:text-white">Experimental log of 100 days of layout experiments. Documentation of grid-breaking patterns and asymmetrical balance.</p>
+            <p class="mt-auto flex gap-3 text-xs font-bold text-brand-gray transition-colors group-hover:text-white"><span>#LAYOUT</span><span>#EXPERIMENTAL</span></p>
+          </article>
+        </div>
+
       </div>
     </section>
 
@@ -85,11 +221,15 @@
 
   </main>
 
-  <!-- Footer -->
-  <footer>
-    <div>
-      <p><!-- Copyright --></p>
-      <nav><!-- Social links --></nav>
+   <!-- ================= FOOTER ================= -->
+  <footer class="border-t-4 border-brand-ink bg-brand-ash">
+    <div class="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-6 text-xs md:flex-row md:items-center md:justify-between">
+      <p class="font-bold uppercase">© 2024 Architectural_Systems. All rights reserved.</p>
+      <nav class="flex gap-6 uppercase underline">
+        <a href="#" class="transition-colors hover:text-brand-gray">LinkedIn</a>
+        <a href="#" class="transition-colors hover:text-brand-gray">GitHub</a>
+        <a href="#" class="transition-colors hover:text-brand-gray">ReadCV</a>
+      </nav>
     </div>
   </footer>
 
