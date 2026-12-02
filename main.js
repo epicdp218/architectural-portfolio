@@ -34,53 +34,10 @@ window.addEventListener("scroll", function () {
 });
 
 
-// -----------------------------------------------------
-// 3. COUNT-UP NUMBERS
-// Counts from 0 up to the number in data-target.
-// Used for the statistics (42+, 12, 08, 03).
-// -----------------------------------------------------
-function countUp(el) {
-  const target = Number(el.dataset.target); // e.g. 42
-  const suffix = el.dataset.suffix || "";   // e.g. "+"
-  let current = 0;
-
-  const timer = setInterval(function () {
-    current = current + 1;
-    el.textContent = String(current).padStart(2, "0") + suffix;
-
-    if (current >= target) {
-      clearInterval(timer); // stop when we reach the target
-    }
-  }, 40);
-}
 
 
-// -----------------------------------------------------
-// 4. SCROLL ANIMATIONS
-// IntersectionObserver tells us when an element scrolls
-// into view. When it does we:
-//   - add the "show" class (the CSS fades it in)
-//   - fill a skill bar if it has data-width
-//   - start a counter if it has data-target
-// -----------------------------------------------------
-const observer = new IntersectionObserver(function (entries) {
-  entries.forEach(function (entry) {
-    if (entry.isIntersecting) {
-      const el = entry.target;
 
-      el.classList.add("show");
 
-      if (el.dataset.width) {
-        el.style.width = el.dataset.width;
-      }
-      if (el.dataset.target) {
-        countUp(el);
-      }
-
-      observer.unobserve(el); // only animate once
-    }
-  });
-}, { threshold: 0.2 });
 
 // Other pages can call this for new elements (see projects.html)
 function watchElement(el) {
