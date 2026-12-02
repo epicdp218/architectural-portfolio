@@ -34,11 +34,29 @@ window.addEventListener("scroll", function () {
 });
 
 
+// -----------------------------------------------------
+// 3. COUNT-UP NUMBERS
+// Counts from 0 up to the number in data-target.
+// Used for the statistics (42+, 12, 08, 03).
+// -----------------------------------------------------
+function countUp(el) {
+  const target = Number(el.dataset.target); // e.g. 42
+  const suffix = el.dataset.suffix || "";   // e.g. "+"
+  let current = 0;
 
+  const timer = setInterval(function () {
+    current = current + 1;
+    el.textContent = String(current).padStart(2, "0") + suffix;
+
+    if (current >= target) {
+      clearInterval(timer); // stop when we reach the target
+    }
+  }, 40);
+}
 
 
 // -----------------------------------------------------
-//SCROLL ANIMATIONS
+// 4. SCROLL ANIMATIONS
 // IntersectionObserver tells us when an element scrolls
 // into view. When it does we:
 //   - add the "show" class (the CSS fades it in)
@@ -74,7 +92,7 @@ document.querySelectorAll(".reveal, .count").forEach(watchElement);
 
 
 // -----------------------------------------------------
-// NEWSLETTER FORM
+// 5. NEWSLETTER FORM
 // Check the email and show a message.
 // -----------------------------------------------------
 const newsletterForm = document.getElementById("newsletter-form");
